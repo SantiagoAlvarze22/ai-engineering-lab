@@ -68,11 +68,18 @@ def describe_receipt(path: str) -> Receipts | None:
     )
 
     # in case the receipt property is False
-    return None if not response.parsed.receipt else response.parsed
+    parsed = response.parsed
+    if parsed is None or not parsed.receipt:
+        return None
+    return parsed
 
 
 def check_totals(receipt: Receipts) -> None:
     """Verify the model's numbers instead of trusting them blindly."""
+    if None in (receipt.subtotal, receipt.tax, receipt.total):
+        print("Skipping checks: subtotal, tax or total is missing")
+        return
+
     items_sum = 0
     for article in receipt.articles:
         items_sum += article.price * article.amount
