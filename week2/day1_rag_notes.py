@@ -19,7 +19,10 @@ with open("week2/data/notes.md", "r", encoding="utf-8") as file:
 # divide file in chunks
 note_embeddings = embedder.encode(notes_list)
 
-SYSTEM_INSTRUCTION = """"Answer the question using ONLY the notes inside <context></context>.You should use the cite the paragrap number where the answer is taken and you should order the structure of the answer like this "Paragraph [number][answer]". If the answer is not in the context, reply exacty:"Not in my notes." """
+SYSTEM_INSTRUCTION = """Answer the question using ONLY the notes inside <context></context>.
+Cite the paragraph number where the answer comes from.
+Use this format: "Paragraph [number]: [answer]"
+If the answer is not in the context, reply exactly: "Not in my notes." """
 
 
 def retrieve(question: str, top_k: int = 2) -> tuple[int | str] | None:
